@@ -1,8 +1,8 @@
-# Instant Cities
+# Pace24 Studios — Ghent
 
 A browser game set in 3D models of old city centres, built from OpenStreetMap data.
 
-Play it at [instantcities.net](https://instantcities.net).
+Local production fork of [Instant Cities](https://github.com/instantcities/instantcities). Commercial use requires clearance of upstream code and asset rights.
 
 > Beta: expect rough edges, and saved settings may reset between versions.
 
@@ -10,11 +10,7 @@ Play it at [instantcities.net](https://instantcities.net).
 
 You move through real streets and buildings. One player, or two on the same keyboard with a split screen.
 
-- 28 cities. Ghent and Lecce in full; a first piece of Rome, Paris, Amsterdam, Venice,
-  Barcelona, London, Bruges, Antwerp, Brussels, Florence, Prague, Vienna, Copenhagen, Berlin and more,
-  and Roman Pompeii, with ten of its houses to walk into.
-- 6 sites that are not cities: the Taj Mahal, Angkor Wat, Stonehenge, Giza, the Acropolis and Machu Picchu,
-  with the monuments modelled by hand.
+- Ghent, including its indoor environments.
 - **Race** along the streets, pick up items (bunnies, hedgehogs, rain clouds) and watch out for roadworks.
 - **Roam freely**, take a **guided tour**, or play short **quests** against the clock.
 - **Go inside** famous buildings like the Louvre, Sint-Baafs and the Sistine Chapel.
