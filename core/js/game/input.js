@@ -25,6 +25,7 @@ import { paintballOn, shoot, jump } from './physics.js';
 import { throwFries, useItem } from './pickups.js';
 import { riding, tramAction } from './transit.js';
 import { RECORD, go, endDemo } from './demofilm.js';
+import { phoneKey } from './phone.js';
 
 // Gamepad k plays for player k. A (or RT, or stick up) runs, B/LT brakes, X/RB jumps,
 // Y/LB uses the item (hold B to throw backwards), Start pauses. In the menu the d-pad moves around.
@@ -202,6 +203,10 @@ addEventListener('keydown', e => {
     return;
   }
   if (GAME_KEYS.has(e.code)) e.preventDefault();
+  if (!big && !demo && game.state === 'race' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && phoneKey(e.code)) {
+    e.preventDefault();
+    return;
+  }
   if (e.isTrusted) setTouchMode(false); // a real keyboard: show keyboard controls again
   keys.add(e.code);
   if (!e.repeat) onPress(e.code);

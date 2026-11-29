@@ -175,7 +175,7 @@ export function frame(now) {
   updateAmbient(dt);
   updateTramBells();
   updateTouchLayer();
-  if (!big || !bigEl.classList.contains('full')) render(); // not behind the big map where it covers the screen
+  if (!big || !bigEl.classList.contains('full')) render(dt); // not behind the big map where it covers the screen
   takeShot();
   requestAnimationFrame(frame);
 }

@@ -20,6 +20,7 @@ import { lightInside } from './indoors.js';
 import { paintballOn, cabOf, RAIL_FALL } from './physics.js';
 import { loud } from './pickups.js';
 import { riding, seated } from './transit.js';
+import { renderPhone } from './phone.js';
 
 export function updateVisuals(r, dt, t) {
   const m = r.model;
@@ -237,7 +238,7 @@ function followSun() {
   sun.position.set(x + theme.sun.pos[0], theme.sun.pos[1], z + theme.sun.pos[2]);
 }
 
-export function render() {
+export function render(dt = 0) {
   const w = innerWidth, h = innerHeight;
   followSun();
   headlamps.forEach((l, p) => {
@@ -262,13 +263,17 @@ export function render() {
     weather.follow(cam);
     const room = aerial() ? null : INSIDE.at(from.x, from.z), outside = room && lightInside(room); // (null, not false: false?.() throws)
     renderer.render(scene, cam);
+    if (cam === cams[0]) renderPhone(renderer, cam.aspect, dt, game.state === 'race');
     outside?.();
     cam.fov = fov;
   };
   renderer.setScissorTest(true);
   const hw = Math.floor(w / 2);
   lookAround((aerial() ? [menuCam] : cams.slice(0, game.players)).map(c => c.position)); // build what came into sight
-  if (aerial()) view(menuCam, 0, 0, w, h, menuLook);
+  if (aerial()) {
+    renderPhone(renderer, 1, 0, false);
+    view(menuCam, 0, 0, w, h, menuLook);
+  }
   else if (game.players === 1) view(cams[0], 0, 0, w, h, humans[0].pos);
   else {
     view(cams[0], 0, 0, hw, h, humans[0].pos);
